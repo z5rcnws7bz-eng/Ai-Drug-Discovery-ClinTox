@@ -219,6 +219,30 @@ citable DOI that the data-availability statement currently lacks.
 
 ---
 
+## 2026-11-23 — AJUR version built; first person removed from the manuscript
+
+`paper/build_ajur.py` builds `paper/ajur/` to AJUR's published style:
+Garamond, 16 pt title and 10 pt body, 1 inch top and bottom margins with 0.75
+inch sides, single-spaced, no page numbering, and AJUR's obligatory STEM
+section order.
+
+Three sections AJUR requires were written for it and did not previously exist:
+CONCLUSIONS, ABOUT STUDENT AUTHOR and PRESS SUMMARY. Limitations folded into
+DISCUSSION, since AJUR has no separate Limitations section.
+
+**Prose change applied to the shared section files:** AJUR forbids I and
+we anywhere in the text. Ten first-person sentences in Methods and
+Discussion were rewritten impersonally. This changes the Journal of
+Cheminformatics version too, which is harmless — impersonal phrasing is
+conventional there as well — but it is a change to the manuscript's voice and
+is recorded here rather than left implicit.
+
+Outstanding for AJUR specifically: the mentor approval form, seven nominated
+reviewers, the numbered reference list, five [TO COMPLETE] markers, roughly 49
+numbers under ten that AJUR would spell out, and embedded figures.
+
+---
+
 ## Open items
 
 - **Symposium requirements are unknown.** Poster dimensions, template, abstract

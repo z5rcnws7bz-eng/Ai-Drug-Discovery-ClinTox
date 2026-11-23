@@ -2,7 +2,7 @@
 
 ## Study Design
 
-We conducted a retrospective in silico comparative machine-learning study of
+This was a retrospective in silico comparative machine-learning study of
 molecular toxicity prediction using the publicly available ClinTox benchmark
 dataset [ClinTox citation].
 

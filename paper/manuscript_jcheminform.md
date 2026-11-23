@@ -660,10 +660,10 @@ duplicates place identical feature vectors in both classes, they impose an
 irreducible error floor, and any model that appears to overcome it is
 memorising partition assignment rather than chemistry.
 
-We retained a benchmark-faithful dataset precisely so that this effect could be
-quantified rather than silently absorbed. We would encourage the same practice
-elsewhere: report the curation decision and its effect size, not only the final
-number.
+A benchmark-faithful dataset was retained precisely so that this effect could
+be quantified rather than silently absorbed. The same practice is worth
+adopting elsewhere: report the curation decision and its effect size, not only
+the final number.
 
 A caveat applies in the opposite direction. Removing contradictory records also
 removes genuinely difficult examples, and the curated dataset is therefore
@@ -692,9 +692,10 @@ that on rare endpoints it is insufficient on its own, and that the two should be
 reported together with prevalence stated.
 
 The effect sizes are small in absolute terms, between 0.015 and 0.040 AUPRC.
-We do not claim scaffold splitting produces a dramatic performance collapse on
-this benchmark. We claim the gap is consistent in direction across every
-architecture tested and is visible on one metric and not the other.
+No claim is made that scaffold splitting produces a dramatic performance
+collapse on this benchmark. The claim is narrower: the gap is consistent in
+direction across every architecture tested, and is visible on one metric and
+not the other.
 
 ---
 
@@ -718,9 +719,9 @@ independent observations point the same way.
 
 They remain correlational. The similarity distributions overlap heavily, the
 difference in means is modest, and the error analysis rests on five or six
-missed compounds per partition. We describe this as chemical familiarity being
-a plausible contributor to the random-versus-scaffold gap, not as a
-demonstrated mechanism, and we make no claim to a regulatory-qualified
+missed compounds per partition. Chemical familiarity is therefore described
+here as a plausible contributor to the random-versus-scaffold gap rather than
+as a demonstrated mechanism, and no claim is made to a regulatory-qualified
 applicability domain.
 
 ---
@@ -731,7 +732,7 @@ Development and locked estimates did not diverge in a consistent direction.
 XGBoost AUPRC rose on the random partition (0.481 to 0.523) and fell on the
 scaffold partition (0.470 to 0.392); the graph model fell on both.
 
-We resist interpreting these movements. With 10 positive molecules per locked
+These movements are not interpreted here. With 10 positive molecules per locked
 partition, the bootstrap interval on a single AUPRC estimate spans roughly 0.5
 in width, which is larger than every development-to-locked change observed.
 These shifts are compatible with sampling variation alone, and treating them as
@@ -774,7 +775,7 @@ one partition and 0.766 on the other is unusual but not obviously impossible.
 The problem became unambiguous only on inspecting the predicted probabilities,
 where the model had assigned 0.000 to all ten positives. Saving per-molecule
 predictions rather than summary metrics alone is what made the diagnosis
-possible, and we would recommend it as routine.
+possible, and it is worth adopting as routine.
 
 Had the original number stood, this study would have reported that graph
 representations fail to transfer to held-out chemistry while fingerprints
@@ -783,7 +784,7 @@ comparisons now include zero, and the point estimates favour different models
 on different partitions. A plausible, publishable and entirely spurious
 architectural conclusion was available, and only replication excluded it.
 
-We note that deep-model variance on small datasets is recognised in the
+Deep-model variance on small datasets is recognised in the
 literature [citation needed: GNN reproducibility and variance in molecular
 property prediction], and that the small-sample regime here — 93 positives in
 total — is where it should be expected to matter most.
@@ -1034,7 +1035,7 @@ In order of expected value:
 
 ## Study Design
 
-We conducted a retrospective in silico comparative machine-learning study of
+This was a retrospective in silico comparative machine-learning study of
 molecular toxicity prediction using the publicly available ClinTox benchmark
 dataset [ClinTox citation].
 
