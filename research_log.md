@@ -101,6 +101,18 @@ words), each number traced to its source table.
 
 ---
 
+## 2026-11-23 — Version control initialised
+
+`git init` run after the analysis was complete, so the repository opens with a
+single snapshot commit and no prior history. Author identity mirrors the
+GitHub noreply address already used in the author's other repositories. No
+remote is configured and nothing has been pushed.
+
+The commit message records what in the tree is prior work and what was added
+on 2026-11-23, since the commit graph cannot distinguish them.
+
+---
+
 ## Open items
 
 - **Symposium requirements are unknown.** Poster dimensions, template, abstract

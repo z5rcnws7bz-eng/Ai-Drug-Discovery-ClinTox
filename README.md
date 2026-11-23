@@ -197,8 +197,10 @@ Not done: `paper/01_introduction.md`, `03_results.md`, `04_discussion.md` and
 carries one stale error output from a QC cell run out of order (deterministic
 and harmless, cleared by one clean re-run).
 
-**This directory is not under version control.** For a project whose central
-finding concerns reproducibility, that is a gap worth closing.
+Version control was initialised on 2026-11-23, after the analysis was
+complete. The repository therefore has no history behind that first commit:
+everything before it is a single snapshot. There is no remote; nothing has been
+pushed anywhere.
 
 Symposium poster dimensions are an assumption (48 x 36 inches landscape,
 inherited from a previous poster) and have not been confirmed against the
