@@ -192,8 +192,8 @@ repeated and nested validation, similarity, calibration, error and sensitivity
 analyses, the locked held-out evaluation, the multi-seed reproducibility
 analysis, the symposium poster and abstract.
 
-Not done: `paper/01_introduction.md`, `04_discussion.md` and
-`05_limitations.md`; the literature matrix in `references/`; notebook 05 still
+Not done: `paper/01_introduction.md`; the literature matrix in `references/`,
+which the Discussion marks with `[citation needed]` placeholders; notebook 05 still
 carries one stale error output from a QC cell run out of order (deterministic
 and harmless, cleared by one clean re-run).
 
