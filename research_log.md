@@ -1,0 +1,118 @@
+# Research log — decision record
+
+A dated record of decisions that are not recoverable from the code or the
+results tables: protocol changes, claims withdrawn, and choices made about how
+the work is presented. The collaborator brief asks for this for any change to
+preprocessing, exclusions, hyperparameters or sensitivity analyses.
+
+Entries are append-only. Do not edit a past entry; add a new one that
+supersedes it.
+
+---
+
+## 2026-11-23 — Locked GINE evaluation: protocol changed, claim withdrawn
+
+**What was found.** The locked held-out GINE result reported in notebook 14
+(random AUPRC 0.064, scaffold 0.150) does not replicate. Rerunning the
+identical protocol — same frozen partitions, same architecture, same
+hyperparameters, same fixed epoch counts (37 random, 26 scaffold) — and varying
+only the seed gives, over 21 runs on CPU:
+
+| Partition | Reported | Rerun mean (SD) | Range | Runs at or below reported |
+|---|---|---|---|---|
+| Random | 0.064 | 0.365 (0.135) | 0.140–0.632 | 0 / 21 |
+| Scaffold | 0.150 | 0.267 (0.110) | 0.097–0.479 | 4 / 21 |
+
+**Cause.** The compute backend, not the seed. Notebook 14 selected
+`mps` when available. CPU is bit-reproducible for this pipeline; MPS is not.
+Holding the seed fixed at 42, ten repeats on MPS spanned AUPRC 0.070–0.592
+(random) and 0.121–0.544 (scaffold). The first MPS run in a fresh process
+returned AUROC 0.457 / AUPRC 0.070 — close to the originally reported
+0.449 / 0.064 — and ran roughly twice as slow as subsequent runs, which is
+consistent with first-call compilation. That mechanism is *not* claimed as
+established; what is established is that seeding does not pin this model on
+MPS.
+
+**Protocol changes made.**
+1. Notebook 14 now forces `device = torch.device("cpu")` for the locked GINE
+   evaluation.
+2. The locked GINE result is reported as a mean and spread over 21 seeds, not
+   as a single run. The seed-42 run is retained for the saved per-molecule
+   predictions and remains inspectable.
+3. In `publication_master_locked_test_table.csv` and the locked-test figure,
+   GINE uncertainty is the observed seed range; XGBoost keeps its stratified
+   test-set bootstrap. An `Uncertainty_basis` column records which is which.
+
+**Claim withdrawn.** That fingerprints outperform graph networks on this
+benchmark. XGBoost still leads on point estimates (0.523 / 0.392 against rerun
+means 0.365 / 0.267), but with this much training variance and ten positives
+per partition the ordering is not established. The paired bootstrap previously
+used to support it resamples the test set only and cannot capture training
+variance; it is retained in notebook 14 for continuity with a caveat cell
+attached.
+
+**Unaffected.** All classical results. Logistic regression, random forest and
+XGBoost are deterministic here and reproduce exactly; the XGBoost locked values
+after the CPU re-run are bit-identical to the originals.
+
+**Provenance.** The original MPS-era outputs are preserved unchanged in
+`results/archive_original_mps_run/` with a README. They are the record of what
+was first reported and should not be deleted.
+
+**Note for the manuscript.** The original run was not merely unlucky. It was
+trained once, at a fixed epoch count, with no validation set, no early stopping
+and no replication check, on a non-deterministic backend. Any one of those
+guards would have caught it. That is the methodological point worth making.
+
+**Artefacts.** `src/multiseed_gine_locked.py`,
+`results/gine_locked_multiseed_{runs,summary}.csv`,
+`results/gine_locked_multiseed_{runs,summary}_mps_fixedseed.csv`,
+`results/locked_gine_seed_scores.csv`,
+`figures/gine_locked_seed_variance.png`.
+
+---
+
+## 2026-11-23 — Environment pinned
+
+`requirements.txt` was empty; the versions that produced the results were
+unrecorded. Now pinned (Python 3.11.16, macOS arm64, conda env `clintox`), with
+a determinism warning at the top directing GNN reruns to CPU.
+
+---
+
+## 2026-11-23 — Symposium abstract framing
+
+**Decision: lead on the generalization question.** The replication failure
+stays as the closing result in all three length variants rather than becoming
+the headline.
+
+**Reasoning.** The study was designed around the generalization question and
+the locked protocol was built to test scaffold-versus-random evaluation.
+Reframing the abstract around a finding discovered during an audit would
+misrepresent what the work set out to do.
+
+**Considered and rejected:** a replication-led framing. The argument for it is
+that scaffold splits being harder than random splits is already established in
+the literature, whereas a pre-registered result caught failing to replicate is
+less common. Heard and not taken.
+
+**Artefact.** `paper/symposium_abstract.md` — three lengths (299 / 250 / 150
+words), each number traced to its source table.
+
+---
+
+## Open items
+
+- **Symposium requirements are unknown.** Poster dimensions, template, abstract
+  word limit, submission format and deadline have not been confirmed. The
+  poster currently uses 48 x 36 in landscape, inherited from the CFD poster in
+  the portfolio repository. This is an assumption, not a requirement.
+- **Author list undecided.** The collaborator brief describes this as
+  faculty-mentored work, but no mentor is named in the project. Whether anyone
+  else belongs on the abstract or poster has not been settled.
+- **Notebook 05** still contains one stale `NameError` output from a QC cell
+  run before its dependency. Deterministic and harmless; one clean re-run
+  clears it.
+- **Not yet written:** `README.md`, `paper/01_introduction.md`,
+  `paper/03_results.md`, `paper/04_discussion.md`, `paper/05_limitations.md`,
+  and the literature matrix in `references/`.
