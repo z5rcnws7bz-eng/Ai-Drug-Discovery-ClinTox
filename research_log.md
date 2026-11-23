@@ -187,6 +187,38 @@ re-checks the whole manuscript.
 
 ---
 
+## 2026-11-23 — Venue options checked; symposium window opens in December
+
+Checked candidate venues against their own sites rather than directories.
+Written up in `paper/submission_targets.md`.
+
+**Temple Symposium for Undergraduate Research and Creativity 2027** is the
+poster's real target: event 8 April 2027, applications open **early December
+2026**, deadline early February 2027. The 2026 round closed on 2 February 2026
+and was held 26 March 2026, so this is the next cycle. Requires faculty
+endorsement rendered in the Symposium portal.
+
+**AJUR (American Journal of Undergraduate Research)** is the best journal fit:
+active (Volume 23 Issue 3, September 2026), quarterly since 2002, no fees, no
+deadlines, no word limit, with subject editors for computer science and
+computational chemistry. Two hard gates: a mentor approval form submitted from
+an institutional email, and seven nominated reviewers who are not associates.
+Its format is single-spaced single-column with superscript numbered
+references, so the double-spaced Maneto package does not transfer directly.
+
+**Maneto** should not be used until someone confirms it still exists.
+
+**The binding constraint across every option is the missing faculty mentor.**
+The symposium will not accept an unendorsed abstract, AJUR will not open an
+unapproved submission, and JYI requires a supervisor with a doctorate. This has
+been an open item since the audit began and is now the single thing gating
+publication.
+
+A preprint is the only route with no gatekeeper, and would also supply the
+citable DOI that the data-availability statement currently lacks.
+
+---
+
 ## Open items
 
 - **Symposium requirements are unknown.** Poster dimensions, template, abstract
