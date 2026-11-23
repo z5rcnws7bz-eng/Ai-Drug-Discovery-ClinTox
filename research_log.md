@@ -150,6 +150,11 @@ on 2026-11-23, since the commit graph cannot distinguish them.
 - **Notebook 05** still contains one stale `NameError` output from a QC cell
   run before its dependency. Deterministic and harmless; one clean re-run
   clears it.
-- **Not yet written:** `README.md`, `paper/01_introduction.md`,
-  `paper/03_results.md`, `paper/04_discussion.md`, `paper/05_limitations.md`,
-  and the literature matrix in `references/`.
+- **References are the binding gap.** The manuscript is drafted in full, but
+  the Introduction and Discussion carry 8 and 5 `[citation needed]`
+  placeholders respectively. `references/` is empty. Nothing is submittable
+  until these are supplied from primary sources rather than from summaries.
+- **The reproducibility analysis was not pre-specified.** It is flagged as a
+  post-hoc addition in Introduction section 1.7 and reported as such in Results
+  3.9 and Discussion 4.6. That framing should survive editing; it is the
+  difference between an honest unplanned finding and an implied prediction.
