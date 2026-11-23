@@ -159,9 +159,10 @@ Science* 6, 147-172. doi:10.1002/wcms.1240
 **Collins, G.S., et al.** (2024) TRIPOD+AI statement: updated guidance for
 reporting clinical prediction models that use regression or machine learning
 methods. *BMJ* 385, q902. doi:10.1136/bmj.q902
-*Title, venue and DOI Crossref-verified. **The author list is not in the
-Crossref record** and is given here from recall — confirm it against the
-published paper before citing.*
+*Title, venue, year, page and DOI verified against the registrar record.
+**The author list and volume are absent from that record**, so "Collins, G.S.,
+et al." here is from recall — confirm it against the published paper before
+citing.*
 
 **Moons, K.G.M., et al.** (2025) PROBAST+AI: an updated quality, risk of bias,
 and applicability assessment tool for prediction models using regression or

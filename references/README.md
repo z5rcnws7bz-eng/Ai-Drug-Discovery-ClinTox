@@ -54,11 +54,12 @@ Read each paper before citing it. Two entries in particular are flagged in
 
 ## Known defects in the publisher records
 
-**TRIPOD+AI (`10.1136/bmj.q902`) — the registrar record is a stub.** It carries
-a DOI, journal, year and page, and **no title and no author list**. This is a
-defect in the record BMJ deposited, not a retrieval failure. The RIS file
-includes the entry with a note saying so. Fill in the title and authors from
-the published paper before citing it; do not accept an author list from any
+**TRIPOD+AI (`10.1136/bmj.q902`) — the registrar record has no authors.** It
+carries the DOI, title, journal, year and page, but **no author list and no
+volume**. This is a defect in the record BMJ deposited, not a retrieval
+failure. (The BibTeX rendering of the same record drops the title as well; the
+RIS keeps it, which is one reason to import the RIS.) Add the authors from the
+published paper before citing it, and do not accept an author list from any
 automated source, including this project's `literature_matrix.md`, where it is
 given from recall and marked as such.
 

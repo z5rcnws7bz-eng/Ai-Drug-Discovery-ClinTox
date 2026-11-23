@@ -18,7 +18,8 @@ IS  - 2
 VL  - 9
 SN  - 2041-6520
 SN  - 2041-6539
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1016/j.chembiol.2016.07.023
 UR  - http://dx.doi.org/10.1016/j.chembiol.2016.07.023
@@ -34,7 +35,8 @@ SP  - 1294-1301
 IS  - 10
 VL  - 23
 SN  - 2451-9456
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1021/ci100050t
 UR  - http://dx.doi.org/10.1021/ci100050t
@@ -50,7 +52,8 @@ IS  - 5
 VL  - 50
 SN  - 1549-9596
 SN  - 1549-960X
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1021/jm9602928
 UR  - http://dx.doi.org/10.1021/jm9602928
@@ -66,7 +69,8 @@ IS  - 15
 VL  - 39
 SN  - 0022-2623
 SN  - 1520-4804
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1021/acs.jcim.7b00403
 UR  - http://dx.doi.org/10.1021/acs.jcim.7b00403
@@ -82,7 +86,8 @@ IS  - 5
 VL  - 58
 SN  - 1549-9596
 SN  - 1549-960X
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1021/ci400084k
 UR  - http://dx.doi.org/10.1021/ci400084k
@@ -97,7 +102,8 @@ IS  - 4
 VL  - 53
 SN  - 1549-9596
 SN  - 1549-960X
-ER  -
+ER  - 
+
 TY  - CPAPER
 DO  - 10.1145/1143844.1143874
 UR  - http://dx.doi.org/10.1145/1143844.1143874
@@ -108,7 +114,8 @@ AU  - Goadrich, Mark
 PY  - 2006
 PB  - ACM Press
 SP  - 233-240
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1371/journal.pone.0118432
 UR  - http://dx.doi.org/10.1371/journal.pone.0118432
@@ -123,7 +130,8 @@ SP  - e0118432
 IS  - 3
 VL  - 10
 SN  - 1932-6203
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1021/ci100176x
 UR  - http://dx.doi.org/10.1021/ci100176x
@@ -140,7 +148,8 @@ IS  - 7
 VL  - 50
 SN  - 1549-9596
 SN  - 1549-960X
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1038/nrd4609
 UR  - http://dx.doi.org/10.1038/nrd4609
@@ -166,7 +175,8 @@ IS  - 7
 VL  - 14
 SN  - 1474-1776
 SN  - 1474-1784
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1038/nrd.2016.184
 UR  - http://dx.doi.org/10.1038/nrd.2016.184
@@ -181,7 +191,8 @@ IS  - 12
 VL  - 15
 SN  - 1474-1776
 SN  - 1474-1784
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1002/wcms.1240
 UR  - http://dx.doi.org/10.1002/wcms.1240
@@ -198,7 +209,9 @@ IS  - 2
 VL  - 6
 SN  - 1759-0876
 SN  - 1759-0884
-ER  -
+N1  - Title as supplied by the publisher contains HTML markup (<i>In silico</i>); clean it after import.
+ER  - 
+
 TY  - JOUR
 DO  - 10.1136/bmj.q902
 UR  - http://dx.doi.org/10.1136/bmj.q902
@@ -209,7 +222,9 @@ DA  - 2024/04/18
 PB  - BMJ
 SP  - q902
 SN  - 1756-1833
-ER  -
+N1  - PUBLISHER RECORD INCOMPLETE: the registrar record for this DOI carries NO AUTHOR LIST (title and journal are present). Add the authors from the published paper before citing. Volume 385 is also absent from the record.
+ER  - 
+
 TY  - JOUR
 DO  - 10.1136/bmj-2024-082505
 UR  - http://dx.doi.org/10.1136/bmj-2024-082505
@@ -249,7 +264,8 @@ PB  - BMJ
 SP  - e082505
 VL  - 388
 SN  - 1756-1833
-ER  -
+ER  - 
+
 TY  - CPAPER
 DO  - 10.1145/2939672.2939785
 UR  - http://dx.doi.org/10.1145/2939672.2939785
@@ -261,7 +277,8 @@ PY  - 2016
 DA  - 2016/08/13
 PB  - ACM
 SP  - 785-794
-ER  -
+ER  - 
+
 TY  - JOUR
 DO  - 10.1016/j.cell.2017.03.048
 UR  - http://dx.doi.org/10.1016/j.cell.2017.03.048
@@ -276,10 +293,8 @@ SP  - 422-430.e10
 IS  - 3
 VL  - 169
 SN  - 0092-8674
-ER  -
-N1  - PUBLISHER RECORD INCOMPLETE: the Crossref record for this DOI carries no title and no author list. Complete both from the published paper before citing. Reported as BMJ 2024;385:q902.
-N1  - Title as supplied by the publisher contains HTML markup (<i>In silico</i>); clean it after import.
 ER  - 
+
 TY  - CONF
 AU  - Errica, Federico
 AU  - Podda, Marco
@@ -291,6 +306,7 @@ T2  - International Conference on Learning Representations (ICLR) 2020
 UR  - https://arxiv.org/abs/1912.09893
 AN  - arXiv:1912.09893
 ER  - 
+
 TY  - CONF
 AU  - Shchur, Oleksandr
 AU  - Mumme, Maximilian
@@ -302,6 +318,7 @@ T2  - Relational Representation Learning Workshop, NeurIPS 2018
 UR  - https://arxiv.org/abs/1811.05868
 AN  - arXiv:1811.05868
 ER  - 
+
 TY  - CONF
 AU  - Xu, Keyulu
 AU  - Hu, Weihua
@@ -313,6 +330,7 @@ T2  - International Conference on Learning Representations (ICLR) 2019
 UR  - https://arxiv.org/abs/1810.00826
 AN  - arXiv:1810.00826
 ER  - 
+
 TY  - CONF
 AU  - Hu, Weihua
 AU  - Liu, Bowen
@@ -327,6 +345,7 @@ T2  - International Conference on Learning Representations (ICLR) 2020
 UR  - https://arxiv.org/abs/1905.12265
 AN  - arXiv:1905.12265
 ER  - 
+
 TY  - CONF
 AU  - Fey, Matthias
 AU  - Lenssen, Jan Eric
@@ -336,6 +355,7 @@ T2  - ICLR Workshop on Representation Learning on Graphs and Manifolds 2019
 UR  - https://arxiv.org/abs/1903.02428
 AN  - arXiv:1903.02428
 ER  - 
+
 TY  - JOUR
 AU  - Pedregosa, Fabian
 AU  - Varoquaux, Gaël
@@ -361,4 +381,5 @@ PY  - 2012
 T2  - Journal of Machine Learning Research 12 (2011) 2825-2830
 UR  - https://arxiv.org/abs/1201.0490
 AN  - arXiv:1201.0490
-ER  -
+ER  - 
+
