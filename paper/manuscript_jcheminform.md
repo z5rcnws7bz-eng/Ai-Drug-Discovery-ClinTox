@@ -16,15 +16,11 @@ Corresponding author: Jace E. Roman — jace.roman@temple.edu
 
 ORCID: [to be added]
 
-> **Authorship is not settled.** The collaborator brief describes this as
-> faculty-mentored work, but no mentor is named anywhere in the project. Decide
-> the author list, order and contributions before submission, not after.
 
 ---
 
 ## Abstract
 
-*Unstructured, 350 words maximum, no references, minimal abbreviations.*
 
 Early prediction of clinical toxicity is central to drug development, and
 molecular machine-learning models are routinely benchmarked against it. Most
@@ -63,7 +59,6 @@ CT_TOX endpoint, not clinical drug safety.
 
 ### Scientific Contribution
 
-*Maximum three sentences, per the journal's requirement.*
 
 This work quantifies how dataset curation, metric choice and evaluation design
 affect measured performance on a widely used molecular toxicity benchmark,
@@ -85,7 +80,6 @@ ClinTox
 
 ## Declarations
 
-*Every one of these is required by the journal. None is complete.*
 
 **Ethics approval and consent to participate.** Not applicable. This study used
 a publicly available molecular dataset and involved no human participants,

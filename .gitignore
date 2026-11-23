@@ -19,3 +19,6 @@ env/
 # Scratch
 *.tmp
 *.bak
+
+# generated manuscript outputs - rebuild with paper/convert_manuscript.py
+paper/.manuscript_clean.md

@@ -192,10 +192,13 @@ repeated and nested validation, similarity, calibration, error and sensitivity
 analyses, the locked held-out evaluation, the multi-seed reproducibility
 analysis, the symposium poster and abstract.
 
-The manuscript is drafted in full (`paper/01` through `05`) and assembles to
+The manuscript is drafted in full (`paper/01` through `05`), assembles to
 Journal of Cheminformatics format with `python paper/build_manuscript.py`,
 which checks the journal's abstract, keyword and declaration limits and fails
-if one is broken. Target journal is a provisional choice, not a decision. Not done: the
+if one is broken, and converts to the formats the journal accepts with
+`python paper/convert_manuscript.py` (.docx and .tex; the .docx carries the
+required double spacing, line numbering and page numbers). The .tex has not
+been compiled - no TeX distribution is installed here. Not done: the
 literature matrix in `references/`, which the Introduction and Discussion mark
 with `[citation needed]` placeholders — no claim carrying one should be
 treated as supported until a source is supplied; notebook 05 still

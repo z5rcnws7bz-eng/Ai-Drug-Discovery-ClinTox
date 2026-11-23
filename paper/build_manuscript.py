@@ -46,9 +46,10 @@ def body_of(path: Path) -> str:
     text = path.read_text()
 
     if path.name == "front_matter.md":
-        return text[text.index("## Title"):text.index("## Journal requirements")].strip()
+        text = text[text.index("## Title"):text.index("## Journal requirements")]
 
-    out, in_note, skipped_h1 = [], False, False
+    out, in_note = [], False
+    skipped_h1 = path.name == "front_matter.md"   # front matter has no H1
     for line in text.splitlines():
         if not skipped_h1 and line.startswith("# "):
             skipped_h1 = True
@@ -72,7 +73,8 @@ def check_front_matter(text: str) -> list[str]:
     if not m:
         problems.append("abstract section not found")
     else:
-        abstract = re.sub(r"^\*.*?\*\s*$", "", m.group(1), flags=re.M)
+        abstract = re.sub(r"(?m)^>.*$", "", m.group(1))
+        abstract = re.sub(r"^\*.*?\*\s*$", "", abstract, flags=re.M)
         n = len(abstract.split())
         if n > ABSTRACT_MAX_WORDS:
             problems.append(f"abstract is {n} words, limit {ABSTRACT_MAX_WORDS}")
@@ -84,7 +86,8 @@ def check_front_matter(text: str) -> list[str]:
     if not m:
         problems.append("Scientific Contribution section not found")
     else:
-        body = re.sub(r"^\*.*?\*\s*$", "", m.group(1), flags=re.M).strip()
+        body = re.sub(r"(?m)^>.*$", "", m.group(1))
+        body = re.sub(r"^\*.*?\*\s*$", "", body, flags=re.M).strip()
         sentences = [s for s in re.split(r"(?<=[.!?])\s+", body) if s.strip()]
         if len(sentences) > CONTRIBUTION_MAX_SENTENCES:
             problems.append(f"Scientific Contribution has {len(sentences)} "
