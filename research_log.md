@@ -101,6 +101,31 @@ words), each number traced to its source table.
 
 ---
 
+## 2026-11-23 — Paired model comparison reverses after the backend fix
+
+Recorded because the change is material and easy to miss. The paired bootstrap
+of XGBoost minus GINE on the locked partitions, recomputed with the
+deterministic CPU predictions, no longer supports the original conclusion.
+
+| Partition | Metric | Original (MPS) | 95% CI | Current (CPU) | 95% CI |
+|---|---|---|---|---|---|
+| Random | AUROC | +0.346 | 0.147 to 0.516 | -0.110 | -0.328 to 0.051 |
+| Random | AUPRC | +0.457 | 0.180 to 0.709 | -0.118 | -0.387 to 0.117 |
+| Scaffold | AUROC | +0.138 | 0.012 to 0.270 | +0.102 | -0.019 to 0.221 |
+| Scaffold | AUPRC | +0.271 | 0.026 to 0.560 | +0.140 | -0.237 to 0.520 |
+
+Originally all four intervals excluded zero and favoured XGBoost. All four now
+include zero, and on the random partition the point estimate favours GINE. The
+apparent superiority of fingerprints over graph representations was an artefact
+of the single collapsed GINE run.
+
+This does not mean the comparison now favours GINE. It means the comparison is
+uninformative at this sample size, which is what section 3.10 of the Results
+states. The interval still does not capture training-run variance, so even
+these wider intervals are optimistic.
+
+---
+
 ## 2026-11-23 — Version control initialised
 
 `git init` run after the analysis was complete, so the repository opens with a
