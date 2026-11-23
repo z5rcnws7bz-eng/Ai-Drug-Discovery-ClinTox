@@ -1,9 +1,9 @@
 # Introduction
 
-Citation placeholders follow the convention used in `02_methods.md` and
-`04_discussion.md`. They mark claims requiring a source before submission; the
-literature matrix in `references/` is not yet populated. No factual claim in
-this section should be taken as supported until its citation is supplied.
+> **Author note.** Citation placeholders follow the convention used in `02_methods.md` and
+> `04_discussion.md`. They mark claims requiring a source before submission; the
+> literature matrix in `references/` is not yet populated. No factual claim in
+> this section should be taken as supported until its citation is supplied.
 
 ---
 

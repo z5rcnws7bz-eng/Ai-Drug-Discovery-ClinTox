@@ -1,5 +1,7 @@
 # Results
 
+## 3.0 How these results are reported
+
 Development-stage results are reported separately from locked held-out results
 throughout, and are not presented as estimates of the same quantity.
 Development results describe performance under repeated resampling of the

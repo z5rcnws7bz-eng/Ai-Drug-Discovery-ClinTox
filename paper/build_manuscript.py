@@ -35,14 +35,31 @@ KEYWORDS_RANGE = (3, 10)
 
 
 def body_of(path: Path) -> str:
-    """Strip a section file's leading H1 and any build note, keep the rest."""
+    """
+    Return a section's manuscript content only.
+
+    Drops the leading H1 and any block marked "> **Author note.**". Nothing
+    else is removed: an earlier version stripped everything between the H1 and
+    the first sub-heading, which silently deleted a real framing paragraph
+    from the Results. Working notes must be marked to be dropped.
+    """
     text = path.read_text()
-    lines = text.splitlines()
-    out, skipped_h1 = [], False
-    for line in lines:
+
+    if path.name == "front_matter.md":
+        return text[text.index("## Title"):text.index("## Journal requirements")].strip()
+
+    out, in_note, skipped_h1 = [], False, False
+    for line in text.splitlines():
         if not skipped_h1 and line.startswith("# "):
             skipped_h1 = True
             continue
+        if line.lstrip().startswith("> **Author note."):
+            in_note = True
+            continue
+        if in_note:
+            if line.lstrip().startswith(">"):
+                continue
+            in_note = False
         out.append(line)
     return "\n".join(out).strip()
 

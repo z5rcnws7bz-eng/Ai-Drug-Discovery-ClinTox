@@ -1,8 +1,8 @@
 # Limitations
 
-Organised against the PROBAST+AI domains used in
-`00_reporting_and_validation_framework.md`. These are limitations of the study
-as conducted, not caveats added for form.
+> **Author note.** Organised against the PROBAST+AI domains used in
+> `00_reporting_and_validation_framework.md`. These are limitations of the study
+> as conducted, not caveats added for form.
 
 ---
 

@@ -1,8 +1,8 @@
 # Discussion
 
-Citation placeholders follow the convention used in `02_methods.md`. They mark
-claims that require a source before submission; the literature matrix in
-`references/` is not yet populated.
+> **Author note.** Citation placeholders follow the convention used in `02_methods.md`. They mark
+> claims that require a source before submission; the literature matrix in
+> `references/` is not yet populated.
 
 ---
 
