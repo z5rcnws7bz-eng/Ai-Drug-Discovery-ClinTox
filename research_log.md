@@ -138,6 +138,42 @@ on 2026-11-23, since the commit graph cannot distinguish them.
 
 ---
 
+## 2026-11-23 — Provisional target journal: Journal of Cheminformatics
+
+**Not a final decision.** The collaborator brief assigns the target-journal
+shortlist to a discussion with the faculty mentor; this is a starting point.
+
+Candidates checked for available submission templates: Journal of Chemical
+Information and Modeling, Journal of Cheminformatics, Digital Discovery,
+Molecular Informatics, Chemical Science, Scientific Reports, PLOS ONE, Machine
+Learning: Science and Technology, Patterns, Artificial Intelligence in the Life
+Sciences, Briefings in Bioinformatics, Nature Machine Intelligence. All exist.
+
+Chose Journal of Cheminformatics on scope: it publishes benchmarking,
+methodology and reproducibility work in cheminformatics, which is what this is.
+Three of the study's own key references (Fourches 2010, Sheridan 2013, Wallach
+and Heifets 2018) sit in the adjacent JCIM literature, so the audience is
+right either way.
+
+Two practical considerations recorded so they are not discovered late:
+
+- Journal of Cheminformatics is fully open access, so an article-processing
+  charge applies. Confirm the current fee and whether Temple has an
+  institutional agreement before committing.
+- JCIM is subscription-based with no mandatory APC, and is the more
+  conventional venue for this subject, but is also more competitive for a
+  single-benchmark study.
+
+Front matter written to the journal's spec in `paper/front_matter.md`;
+`paper/build_manuscript.py` assembles the sections in the journal's order and
+enforces the abstract, Scientific Contribution, keyword and declaration rules.
+
+**The requirements followed were read from a third-party template summary
+(SciSpace), not from the journal.** Verify them against the journal's own guide
+for authors before relying on them.
+
+---
+
 ## Open items
 
 - **Symposium requirements are unknown.** Poster dimensions, template, abstract
