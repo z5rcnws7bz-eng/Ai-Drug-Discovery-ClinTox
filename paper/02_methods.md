@@ -4,7 +4,7 @@
 
 This was a retrospective in silico comparative machine-learning study of
 molecular toxicity prediction using the publicly available ClinTox benchmark
-dataset [ClinTox citation].
+dataset.[cite:Gayvert_2016,Wu_2018]
 
 The primary objective was to determine how dataset construction, molecular
 representation, validation strategy, and model architecture influenced
@@ -36,14 +36,14 @@ response to locked-test performance.
 The study was designed as a computational prediction-model development and
 evaluation study rather than a systematic review or clinical validation study.
 Reporting and validation procedures were informed by relevant OECD principles
-for (Q)SAR model validation, TRIPOD+AI reporting guidance, and PROBAST+AI
+for (Q)SAR model validation, TRIPOD+AI reporting guidance[cite:tripod2024], and PROBAST+AI
 principles for prediction-model quality, risk of bias, and applicability.
 
 
 ## Data Source and Prediction Endpoint
 
 The study used the publicly available ClinTox molecular benchmark dataset
-[ClinTox citation; MoleculeNet citation if applicable].
+[cite:Gayvert_2016,Wu_2018]
 
 ClinTox contains molecular structures represented as SMILES strings together
 with binary labels related to clinical toxicity and regulatory approval. The
@@ -428,7 +428,7 @@ corresponding development partition.
 
 The graph model used the Graph Isomorphism Network with Edge features (GINE)
 architecture implemented in PyTorch and PyTorch Geometric
-[PyTorch/PyG citations and versions].
+[PyTorch/PyG citations and versions].[cite:hu2019,xu2018]
 
 The network contained:
 
@@ -765,13 +765,13 @@ The analysis was implemented in Python 3.11.
 Core software included:
 
 - RDKit for molecular processing, canonicalization, fingerprints, descriptors,
-  and Murcko scaffolds;
+  and Murcko scaffolds;[cite:rdkit]
 - NumPy for numerical operations;
 - pandas for tabular data processing;
-- scikit-learn for classical modeling, validation, and performance metrics;
-- XGBoost for gradient-boosted tree modeling;
-- PyTorch for neural-network training;
-- PyTorch Geometric for molecular graph neural networks;
+- scikit-learn for classical modeling, validation, and performance metrics;[cite:pedregosa2012]
+- XGBoost for gradient-boosted tree modeling;[cite:Chen_2016]
+- PyTorch for neural-network training;[cite:paszke2019]
+- PyTorch Geometric for molecular graph neural networks;[cite:fey2019]
 - SciPy for statistical analyses; and
 - Matplotlib for visualization.
 
@@ -831,7 +831,7 @@ underlying dataset license.
 The manuscript was prepared with reference to complementary reporting and
 validation frameworks.
 
-OECD principles for (Q)SAR model validation informed consideration of:
+OECD principles for (Q)SAR model validation[cite:oecd2007] informed consideration of:
 
 - endpoint definition;
 - algorithm transparency;
@@ -842,7 +842,7 @@ OECD principles for (Q)SAR model validation informed consideration of:
 TRIPOD+AI informed reporting of prediction-model development, evaluation,
 performance measures, data partitioning, and open-science practices.
 
-PROBAST+AI principles informed assessment of potential risk of bias related to:
+PROBAST+AI principles[cite:Moons_2025] informed assessment of potential risk of bias related to:
 
 - data source;
 - molecular predictors;

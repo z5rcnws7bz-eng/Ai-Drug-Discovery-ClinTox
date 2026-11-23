@@ -12,11 +12,11 @@
 Unacceptable toxicity is among the principal reasons that candidate compounds
 fail during clinical development, and failures that occur late are the most
 costly, both in resources and in the opportunity cost of the programmes not
-pursued [citation needed: clinical attrition and its causes]. Detecting
+pursued [cite:Waring_2015,Harrison_2016]. Detecting
 liabilities earlier — before substantial investment, and ideally before
 synthesis — has therefore been a long-standing objective of computational
 chemistry and, more recently, of machine learning applied to molecular
-property prediction [citation needed: in silico toxicity prediction].
+property prediction [cite:Raies_2016].
 
 The appeal is straightforward. A model that can rank candidate molecules by
 predicted liability could focus limited experimental capacity on the compounds
@@ -31,8 +31,7 @@ carefully its performance has been measured.
 Molecular property prediction is now a well-populated field, with established
 benchmark suites, standard molecular representations and a broad range of model
 architectures from linear baselines to graph neural networks and pretrained
-molecular transformers [citation needed: MoleculeNet; molecular representation
-learning]. Reported performance on public benchmarks has improved substantially
+molecular transformers [cite:Wu_2018,Rogers_2010]. Reported performance on public benchmarks has improved substantially
 over time.
 
 How much of that improvement reflects better models, and how much reflects the
@@ -52,13 +51,12 @@ regard to structure. Because chemical datasets are typically built from series
 of related analogues, random splitting routinely places close structural
 neighbours on both sides of the partition. A model can then perform well by
 recognising chemistry it has already seen, which overstates how it would behave
-on a genuinely novel compound [citation needed: analogue bias in molecular
-benchmarks].
+on a genuinely novel compound [cite:Wallach_2018,Sheridan_2013].
 
 Scaffold-based splitting, commonly using Bemis-Murcko scaffolds, is the usual
 response: molecules sharing a core scaffold are kept within a single partition,
 so evaluation compounds come from structural families absent from training
-[citation needed: Bemis-Murcko scaffolds; scaffold split practice]. This is
+[cite:Bemis_1996,Wu_2018]. This is
 closer to the question drug discovery actually asks — how does the model behave
 on a scaffold nobody has tested yet — and it is generally expected to yield
 lower, more realistic performance estimates.
@@ -74,7 +72,7 @@ benchmark are not labelled toxic. Under imbalance, AUROC and AUPRC behave
 differently. AUROC is computed across all decision thresholds and is heavily
 influenced by the majority class, while AUPRC conditions on predicted positives
 and is correspondingly more sensitive to performance on the rare class
-[citation needed: AUROC versus AUPRC under class imbalance].
+[cite:Davis_2006,Saito_2015].
 
 Where the quantity of interest is the rare class — which, for a toxicity
 endpoint, it is — the two metrics can support different conclusions about the
@@ -86,8 +84,7 @@ that the other contradicts.
 Benchmark datasets are assumed, often implicitly, to supply reliable labels.
 Public molecular datasets are assembled from heterogeneous sources, and
 structural duplication, inconsistent standardisation and contradictory
-annotations are known to occur [citation needed: data quality in molecular
-benchmarks]. Where a structure appears more than once with disagreeing labels,
+annotations are known to occur [cite:Fourches_2010]. Where a structure appears more than once with disagreeing labels,
 identical feature vectors are placed in both classes, imposing an error floor
 that no model can pass and that no amount of architectural work can address.
 
@@ -103,8 +100,7 @@ benchmark number is usually produced by training a model once. For
 deterministic methods this is unproblematic. For stochastic methods — and
 particularly for neural networks trained on small datasets — a single run is a
 draw from a distribution whose width may be substantial relative to the
-differences under discussion [citation needed: variance in GNN molecular
-property prediction].
+differences under discussion [cite:errica2019,shchur2018].
 
 Standard practice is to fix random seeds and report them. Whether seeding is
 sufficient to make a result reproducible depends on the numerical environment,

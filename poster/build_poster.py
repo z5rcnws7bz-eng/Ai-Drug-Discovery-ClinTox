@@ -685,9 +685,8 @@ cal_r = [r for r in calib if r["Validation"] == "Random"][0]
 cal_s = [r for r in calib if r["Validation"] == "Scaffold"][0]
 
 y = rich(x, y, [
-    ("A ranking metric says nothing about whether a predicted probability "
-     "means anything. Against a base-rate forecaster, the model's Brier skill "
-     "score is ", SERIF),
+    ("Against a base-rate forecaster the model's Brier skill score is ",
+     SERIF),
     (f"{num(cal_r['Brier_Skill_Score']):.3f}", SERIF_B),
     (" on the random partition and ", SERIF),
     (f"{num(cal_s['Brier_Skill_Score']):.3f}", SERIF_B),
@@ -750,8 +749,8 @@ y -= 16
 y = section(x, y, COL_W, "Next")
 
 y = bullets(x, y, COL_W, [
-    "Re-run every deep-model result on a deterministic backend and report "
-    "seed distributions, not single runs.",
+    "Re-run deep-model results on a deterministic backend; report seed "
+    "distributions, not single runs.",
     "Operating-point analysis at a pre-specified false-positive rate.",
     "External validation on an independent toxicity dataset.",
 ], size=T_SMALL)
@@ -762,45 +761,33 @@ y -= 4
 # ligand-only benchmark: this study contains no structural component.
 y = section(x, y, COL_W, "Proposed extension")
 
-img_w = COL_W * 0.46
-gap = 22
-txt_x = x + img_w + gap
-txt_w = COL_W - img_w - gap
-
-himg = ImageReader(str(FIGURES / "herg_5va2_structure.png"))
+himg = ImageReader(str(FIGURES / "alphafold_herg_Q12809.png"))
 iw, ih = himg.getSize()
+img_w = COL_W * 0.60
 img_h = img_w * ih / iw
-c.drawImage(himg, x, y - img_h, width=img_w, height=img_h,
+img_x = x + (COL_W - img_w) / 2
+c.drawImage(himg, img_x, y - img_h, width=img_w, height=img_h,
             preserveAspectRatio=True, mask="auto")
 c.setStrokeColor(RULE)
 c.setLineWidth(1.5)
-c.rect(x, y - img_h, img_w, img_h, stroke=1, fill=0)
+c.rect(img_x, y - img_h, img_w, img_h, stroke=1, fill=0)
+y = y - img_h - 8
 
-ty2 = y - 6
-ty2 = rich(txt_x, ty2, [
+y = rich(x, y, [
     ("hERG (KCNH2)", SERIF_B),
-    (" is the channel behind most drug-induced QT prolongation — the "
-     "best-characterised off-target in clinical cardiotoxicity.", SERIF),
-], txt_w, size=T_CAP, lead=1.32)
-ty2 -= 14
-ty2 = rich(txt_x, ty2, [
-    ("Experimental cryo-EM structure, 3.8 Å — ", SERIF),
-    ("not a prediction,", SERIF_B),
-    ("and not a result of this study.", SERIF),
-], txt_w, size=T_CAP, lead=1.32)
-ty2 -= 14
-ty2 = para(txt_x, ty2,
-           "Cα trace; the four subunits are coloured separately and "
-           "black spheres mark the K+ selectivity filter (S624–G628).",
-           txt_w, size=T_CAP, font=SERIF, color=INK, lead=1.32)
-ty2 -= 14
-ty2 = para(txt_x, ty2,
-           "Source: RCSB PDB 5VA2. Wang W. & MacKinnon R., Cell 2017; 169:422. "
-           "Where no experimental structure exists, AlphaFold DB predictions "
-           "would be used, labelled as predicted.",
-           txt_w, size=T_CAP, font=SERIF_I, color=MUTED, lead=1.32)
-
-y = min(y - img_h, ty2) - 18
+    (" is the channel behind most drug-induced QT prolongation. An ", SERIF),
+    ("AlphaFold prediction, not an experimental structure", SERIF_B),
+    (", and not a result of this study \u2014 ClinTox is ligand-only. Coloured "
+     "by the model's own confidence: 27% of residues very high, 45% very low. "
+     "Pairing ligand models with target structures is the proposed next stage.",
+     SERIF),
+], COL_W, size=T_CAP, lead=1.3)
+y -= 8
+y = para(x, y,
+         "Source: AlphaFold DB entry AF-Q12809-F1 (v6). Experimental hERG "
+         "structures exist (RCSB PDB 5VA2) and would be preferred.",
+         COL_W, size=T_CAP, font=SERIF_I, color=MUTED, lead=1.3)
+y -= 18
 
 # ---- footer ----
 foot_y = MARGIN + 54

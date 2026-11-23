@@ -123,11 +123,11 @@ described.]
 Unacceptable toxicity is among the principal reasons that candidate compounds
 fail during clinical development, and failures that occur late are the most
 costly, both in resources and in the opportunity cost of the programmes not
-pursued [citation needed: clinical attrition and its causes]. Detecting
+pursued [cite:Waring_2015,Harrison_2016]. Detecting
 liabilities earlier — before substantial investment, and ideally before
 synthesis — has therefore been a long-standing objective of computational
 chemistry and, more recently, of machine learning applied to molecular
-property prediction [citation needed: in silico toxicity prediction].
+property prediction [cite:Raies_2016].
 
 The appeal is straightforward. A model that can rank candidate molecules by
 predicted liability could focus limited experimental capacity on the compounds
@@ -142,8 +142,7 @@ carefully its performance has been measured.
 Molecular property prediction is now a well-populated field, with established
 benchmark suites, standard molecular representations and a broad range of model
 architectures from linear baselines to graph neural networks and pretrained
-molecular transformers [citation needed: MoleculeNet; molecular representation
-learning]. Reported performance on public benchmarks has improved substantially
+molecular transformers [cite:Wu_2018,Rogers_2010]. Reported performance on public benchmarks has improved substantially
 over time.
 
 How much of that improvement reflects better models, and how much reflects the
@@ -163,13 +162,12 @@ regard to structure. Because chemical datasets are typically built from series
 of related analogues, random splitting routinely places close structural
 neighbours on both sides of the partition. A model can then perform well by
 recognising chemistry it has already seen, which overstates how it would behave
-on a genuinely novel compound [citation needed: analogue bias in molecular
-benchmarks].
+on a genuinely novel compound [cite:Wallach_2018,Sheridan_2013].
 
 Scaffold-based splitting, commonly using Bemis-Murcko scaffolds, is the usual
 response: molecules sharing a core scaffold are kept within a single partition,
 so evaluation compounds come from structural families absent from training
-[citation needed: Bemis-Murcko scaffolds; scaffold split practice]. This is
+[cite:Bemis_1996,Wu_2018]. This is
 closer to the question drug discovery actually asks — how does the model behave
 on a scaffold nobody has tested yet — and it is generally expected to yield
 lower, more realistic performance estimates.
@@ -185,7 +183,7 @@ benchmark are not labelled toxic. Under imbalance, AUROC and AUPRC behave
 differently. AUROC is computed across all decision thresholds and is heavily
 influenced by the majority class, while AUPRC conditions on predicted positives
 and is correspondingly more sensitive to performance on the rare class
-[citation needed: AUROC versus AUPRC under class imbalance].
+[cite:Davis_2006,Saito_2015].
 
 Where the quantity of interest is the rare class — which, for a toxicity
 endpoint, it is — the two metrics can support different conclusions about the
@@ -197,8 +195,7 @@ that the other contradicts.
 Benchmark datasets are assumed, often implicitly, to supply reliable labels.
 Public molecular datasets are assembled from heterogeneous sources, and
 structural duplication, inconsistent standardisation and contradictory
-annotations are known to occur [citation needed: data quality in molecular
-benchmarks]. Where a structure appears more than once with disagreeing labels,
+annotations are known to occur [cite:Fourches_2010]. Where a structure appears more than once with disagreeing labels,
 identical feature vectors are placed in both classes, imposing an error floor
 that no model can pass and that no amount of architectural work can address.
 
@@ -214,8 +211,7 @@ benchmark number is usually produced by training a model once. For
 deterministic methods this is unproblematic. For stochastic methods — and
 particularly for neural networks trained on small datasets — a single run is a
 draw from a distribution whose width may be substantial relative to the
-differences under discussion [citation needed: variance in GNN molecular
-property prediction].
+differences under discussion [cite:errica2019,shchur2018].
 
 Standard practice is to fix random seeds and report them. Whether seeding is
 sufficient to make a result reproducible depends on the numerical environment,
@@ -648,7 +644,7 @@ That all 19 duplicate groups disagreed with themselves is a property of the
 benchmark, not a sampling accident. A structure cannot be both toxic and
 non-toxic under a single endpoint definition; these records encode either
 label noise or an endpoint whose definition is not fully determined by
-structure [citation needed: ClinTox construction; benchmark data quality].
+structure [cite:Gayvert_2016,Fourches_2010].
 
 Two consequences follow. The first is practical: removing 2.6% of records
 changed measured AUPRC by 0.081, which exceeds the 0.062 spread between the
@@ -680,7 +676,7 @@ difficulty.
 AUROC is computed over all decision thresholds and is dominated by the majority
 class when prevalence is low. AUPRC conditions on predicted positives and is
 therefore far more sensitive to performance on the rare class
-[citation needed: AUROC versus AUPRC under class imbalance]. At 6.45%
+[cite:Davis_2006,Saito_2015]. At 6.45%
 prevalence, these two metrics answer different questions, and in this study they
 disagreed about whether the models generalize.
 
@@ -785,8 +781,7 @@ on different partitions. A plausible, publishable and entirely spurious
 architectural conclusion was available, and only replication excluded it.
 
 Deep-model variance on small datasets is recognised in the
-literature [citation needed: GNN reproducibility and variance in molecular
-property prediction], and that the small-sample regime here — 93 positives in
+literature [cite:errica2019,shchur2018], and that the small-sample regime here — 93 positives in
 total — is where it should be expected to matter most.
 
 ---
@@ -840,8 +835,7 @@ they are real.
 
 Scaffold-based splitting is an established approach to evaluating molecular
 models on structurally novel chemistry, and ClinTox is a standard component of
-the MoleculeNet benchmark suite [citation needed: MoleculeNet; Bemis-Murcko
-scaffolds; scaffold split practice]. This study does not introduce a new method
+the MoleculeNet benchmark suite [cite:Wu_2018,Bemis_1996]. This study does not introduce a new method
 or a new dataset. Its contribution is a controlled comparison of evaluation
 designs on a single endpoint, under a protocol fixed in advance, with
 uncertainty and reproducibility reported explicitly.
@@ -1037,7 +1031,7 @@ In order of expected value:
 
 This was a retrospective in silico comparative machine-learning study of
 molecular toxicity prediction using the publicly available ClinTox benchmark
-dataset [ClinTox citation].
+dataset.[cite:Gayvert_2016,Wu_2018]
 
 The primary objective was to determine how dataset construction, molecular
 representation, validation strategy, and model architecture influenced
@@ -1069,14 +1063,14 @@ response to locked-test performance.
 The study was designed as a computational prediction-model development and
 evaluation study rather than a systematic review or clinical validation study.
 Reporting and validation procedures were informed by relevant OECD principles
-for (Q)SAR model validation, TRIPOD+AI reporting guidance, and PROBAST+AI
+for (Q)SAR model validation, TRIPOD+AI reporting guidance[cite:tripod2024], and PROBAST+AI
 principles for prediction-model quality, risk of bias, and applicability.
 
 
 ## Data Source and Prediction Endpoint
 
 The study used the publicly available ClinTox molecular benchmark dataset
-[ClinTox citation; MoleculeNet citation if applicable].
+[cite:Gayvert_2016,Wu_2018]
 
 ClinTox contains molecular structures represented as SMILES strings together
 with binary labels related to clinical toxicity and regulatory approval. The
@@ -1461,7 +1455,7 @@ corresponding development partition.
 
 The graph model used the Graph Isomorphism Network with Edge features (GINE)
 architecture implemented in PyTorch and PyTorch Geometric
-[PyTorch/PyG citations and versions].
+[PyTorch/PyG citations and versions].[cite:hu2019,xu2018]
 
 The network contained:
 
@@ -1798,13 +1792,13 @@ The analysis was implemented in Python 3.11.
 Core software included:
 
 - RDKit for molecular processing, canonicalization, fingerprints, descriptors,
-  and Murcko scaffolds;
+  and Murcko scaffolds;[cite:rdkit]
 - NumPy for numerical operations;
 - pandas for tabular data processing;
-- scikit-learn for classical modeling, validation, and performance metrics;
-- XGBoost for gradient-boosted tree modeling;
-- PyTorch for neural-network training;
-- PyTorch Geometric for molecular graph neural networks;
+- scikit-learn for classical modeling, validation, and performance metrics;[cite:pedregosa2012]
+- XGBoost for gradient-boosted tree modeling;[cite:Chen_2016]
+- PyTorch for neural-network training;[cite:paszke2019]
+- PyTorch Geometric for molecular graph neural networks;[cite:fey2019]
 - SciPy for statistical analyses; and
 - Matplotlib for visualization.
 
@@ -1864,7 +1858,7 @@ underlying dataset license.
 The manuscript was prepared with reference to complementary reporting and
 validation frameworks.
 
-OECD principles for (Q)SAR model validation informed consideration of:
+OECD principles for (Q)SAR model validation[cite:oecd2007] informed consideration of:
 
 - endpoint definition;
 - algorithm transparency;
@@ -1875,7 +1869,7 @@ OECD principles for (Q)SAR model validation informed consideration of:
 TRIPOD+AI informed reporting of prediction-model development, evaluation,
 performance measures, data partitioning, and open-science practices.
 
-PROBAST+AI principles informed assessment of potential risk of bias related to:
+PROBAST+AI principles[cite:Moons_2025] informed assessment of potential risk of bias related to:
 
 - data source;
 - molecular predictors;

@@ -43,7 +43,7 @@ That all 19 duplicate groups disagreed with themselves is a property of the
 benchmark, not a sampling accident. A structure cannot be both toxic and
 non-toxic under a single endpoint definition; these records encode either
 label noise or an endpoint whose definition is not fully determined by
-structure [citation needed: ClinTox construction; benchmark data quality].
+structure [cite:Gayvert_2016,Fourches_2010].
 
 Two consequences follow. The first is practical: removing 2.6% of records
 changed measured AUPRC by 0.081, which exceeds the 0.062 spread between the
@@ -75,7 +75,7 @@ difficulty.
 AUROC is computed over all decision thresholds and is dominated by the majority
 class when prevalence is low. AUPRC conditions on predicted positives and is
 therefore far more sensitive to performance on the rare class
-[citation needed: AUROC versus AUPRC under class imbalance]. At 6.45%
+[cite:Davis_2006,Saito_2015]. At 6.45%
 prevalence, these two metrics answer different questions, and in this study they
 disagreed about whether the models generalize.
 
@@ -180,8 +180,7 @@ on different partitions. A plausible, publishable and entirely spurious
 architectural conclusion was available, and only replication excluded it.
 
 Deep-model variance on small datasets is recognised in the
-literature [citation needed: GNN reproducibility and variance in molecular
-property prediction], and that the small-sample regime here — 93 positives in
+literature [cite:errica2019,shchur2018], and that the small-sample regime here — 93 positives in
 total — is where it should be expected to matter most.
 
 ---
@@ -235,8 +234,7 @@ they are real.
 
 Scaffold-based splitting is an established approach to evaluating molecular
 models on structurally novel chemistry, and ClinTox is a standard component of
-the MoleculeNet benchmark suite [citation needed: MoleculeNet; Bemis-Murcko
-scaffolds; scaffold split practice]. This study does not introduce a new method
+the MoleculeNet benchmark suite [cite:Wu_2018,Bemis_1996]. This study does not introduce a new method
 or a new dataset. Its contribution is a controlled comparison of evaluation
 designs on a single endpoint, under a protocol fixed in advance, with
 uncertainty and reproducibility reported explicitly.

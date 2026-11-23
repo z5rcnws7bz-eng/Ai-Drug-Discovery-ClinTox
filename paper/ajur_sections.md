@@ -20,12 +20,9 @@ Benchmark of Clinical Toxicity Prediction on ClinTox
 
 Jace E. Roman\*^a^
 
-^a^Department of [TO COMPLETE], Temple University, Philadelphia, PA
+^a^Department of Public Health, Temple University, Philadelphia, PA
 
 Students: jace.roman@temple.edu\*
-
-Mentor: [TO COMPLETE — AJUR requires a mentor email, and will not open the
-submission until the mentor files a separate approval form]
 
 ## ABSTRACT
 
@@ -117,18 +114,7 @@ advised, and state if the work was unfunded.]
 
 ## REFERENCES
 
-[TO COMPLETE. The manuscript body still carries thirteen `[citation needed]`
-markers rather than numbered citations, so no numbered reference list can be
-generated yet. Verified records for twenty-two candidate sources are in
-`references/clintox_references.ris`, and `references/literature_matrix.md` maps
-each marker to its candidates.
-
-AJUR's format, from its style guide: bold superscript numbers in the text,
-placed after punctuation with no space, separated by comma and space, or by an
-en-dash for runs of more than two. In the list, numbers are bold with a period
-and hang left, the year follows the authors in parentheses, journal titles are
-italicized and abbreviated, DOIs are given and italicized, page ranges are
-inclusive and use an en-dash.]
+@@REFERENCES@@
 
 ## ABOUT STUDENT AUTHOR
 

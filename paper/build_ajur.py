@@ -24,10 +24,41 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import refs as refmod
+
 PAPER = Path(__file__).resolve().parent
 OUT = PAPER / "ajur"
+FIGROOT = PAPER.parent / "figures"
 PANDOC = shutil.which("pandoc") or str(Path(sys.executable).parent / "pandoc")
 TECTONIC = str(Path(sys.executable).parent / "tectonic")
+
+FIGURES = [
+    ("Sensitivity to dataset construction",
+     "publication_dataset_cleaning_sensitivity.png",
+     "Mean AUPRC before and after removing contradictory structure-label "
+     "pairs, under random and scaffold-grouped validation. Error bars are "
+     "standard deviations across fifty evaluations."),
+    ("Stereochemical encoding",
+     "publication_chirality_sensitivity.png",
+     "Achiral against chirality-aware Morgan fingerprints under the same "
+     "XGBoost protocol. The benefit is larger under scaffold-separated "
+     "evaluation."),
+    ("Locked held-out performance",
+     "locked_test_auprc_with_bootstrap_ci.png",
+     "Locked held-out AUPRC. The dashed line is CT_TOX prevalence. XGBoost "
+     "intervals are stratified test-set bootstraps; GINE values are means "
+     "over twenty-one seeds shown with the observed seed range."),
+    ("Calibration and error analysis",
+     "toxicity_positive_similarity_false_negatives.png",
+     "Maximum Tanimoto similarity to the training set for detected against "
+     "missed toxic compounds, under both validation strategies."),
+    ("Reproducibility of the locked graph-network result",
+     "gine_locked_seed_variance.png",
+     "Reruns of the locked GINE protocol against the value originally "
+     "reported. Every classical result in this study is unaffected: those "
+     "models are deterministic."),
+]
 
 FONT = "Garamond"
 BODY_PT = 10
@@ -57,6 +88,21 @@ def section(path: Path, name: str) -> str:
     body = re.sub(r"(?m)^## \d+(?:\.\d+)*\s+(.+)$", r"### *\1*", body)
     body = re.sub(r"(?m)^## (.+)$", r"### *\1*", body)
     return f"# {name}\n\n{body}"
+
+
+def insert_figures(md: str) -> str:
+    """Place each figure at the end of the subsection it belongs to."""
+    for n, (anchor, filename, caption) in enumerate(FIGURES, start=1):
+        pat = re.compile(rf"(^### \*{re.escape(anchor)}\*$)(.*?)(?=^#{{1,3}} |\Z)",
+                         re.S | re.M)
+        m = pat.search(md)
+        if not m:
+            print(f"  figure {n}: anchor not found - {anchor}")
+            continue
+        block = (f"\n\n![]({FIGROOT / filename}){{width=6.2in}}\n\n"
+                 f"**Figure {n}.** {caption}\n\n")
+        md = md[:m.end(2)].rstrip() + block + md[m.end(2):]
+    return md
 
 
 def part(text: str, heading: str) -> str:
@@ -89,6 +135,11 @@ def main():
         "# PRESS SUMMARY", part(aj, "PRESS SUMMARY"),
     ]
     md = "\n\n".join(p for p in pieces if p.strip())
+    md = insert_figures(md)
+    md, biblio, unknown = refmod.render(md, style="ajur")
+    if unknown:
+        print("UNKNOWN CITATION KEYS:", unknown); sys.exit(1)
+    md = md.replace("@@REFERENCES@@", biblio)
     md = re.sub(r"(?m)^---\s*$", "", md)
     md = re.sub(r"\n{3,}", "\n\n", md)
     staged = OUT / ".staged.md"
@@ -208,6 +259,8 @@ def make_pdf(src: Path, out: Path) -> bool:
 
 def report(md: str) -> None:
     """Flag the style rules that need a human."""
+    # the reference list contains author initials; judge prose only
+    md = md.split("# REFERENCES")[0]
     print("\nStyle rules not satisfied automatically:")
 
     first_person = re.findall(r"(?i)\b(we|our|us|I)\b", md)
@@ -231,12 +284,9 @@ def report(md: str) -> None:
     print("     No numbered reference list can be built until these resolve.")
 
     todo = len(re.findall(r"\[TO COMPLETE", md))
-    print(f"  TO COMPLETE markers: {todo} (mentor email, department, "
-          "acknowledgments, references, student bio)")
+    print(f"  TO COMPLETE markers: {todo}")
 
-    print("\n  Also needs a human: figures are not embedded (AJUR wants them")
-    print("  placed in the text with titles below in Garamond 8), and the")
-    print("  title page DOI line is assigned by AJUR on acceptance.")
+    print("\n  The title page DOI line is assigned by AJUR on acceptance.")
 
 
 if __name__ == "__main__":
