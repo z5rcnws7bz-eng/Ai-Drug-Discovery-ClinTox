@@ -138,9 +138,11 @@ on 2026-11-23, since the commit graph cannot distinguish them.
 
 ---
 
-## 2026-11-23 — Provisional target journal: Journal of Cheminformatics
+## 2026-11-23 — Target journal confirmed: Journal of Cheminformatics
 
-**Not a final decision.** The collaborator brief assigns the target-journal
+**Confirmed by the author.** The faculty-mentor discussion the brief calls for
+has still not happened, and the author list remains unsettled; neither blocks
+drafting, but both block submission. The collaborator brief assigns the target-journal
 shortlist to a discussion with the faculty mentor; this is a starting point.
 
 Candidates checked for available submission templates: Journal of Chemical
@@ -155,22 +157,33 @@ Three of the study's own key references (Fourches 2010, Sheridan 2013, Wallach
 and Heifets 2018) sit in the adjacent JCIM literature, so the audience is
 right either way.
 
-Two practical considerations recorded so they are not discovered late:
+Verified against the journal's own guidelines on 2026-11-23:
 
-- Journal of Cheminformatics is fully open access, so an article-processing
-  charge applies. Confirm the current fee and whether Temple has an
-  institutional agreement before committing.
-- JCIM is subscription-based with no mandatory APC, and is the more
-  conventional venue for this subject, but is also more competitive for a
-  single-benchmark study.
+- **Scope fits.** The journal covers "all aspects of cheminformatics… QSAR, and
+  data mining techniques".
+- **APC £1,690 / $2,390 / €1,990 plus tax**, set at the date of acceptance.
+  This is a real obstacle for an unfunded undergraduate project. Springer
+  Nature institutional agreements and waivers exist — check Temple's status
+  before committing. JCIM remains the subscription alternative with no
+  mandatory APC.
+- The journal has migrated from BioMed Central to Springer Nature Link. Old
+  `jcheminf.biomedcentral.com` guideline URLs redirect to the journal home.
+
+**Could not verify:** the article-type page carrying the 350-word abstract
+limit, the "Scientific Contribution" requirement, the keyword range and the
+reference style is not reachable from the migrated guidelines. Those four
+items are still third-party claims and are marked as such in
+`paper/front_matter.md`. Settle them by reading a recent article in the journal
+or asking the editorial office.
 
 Front matter written to the journal's spec in `paper/front_matter.md`;
 `paper/build_manuscript.py` assembles the sections in the journal's order and
 enforces the abstract, Scientific Contribution, keyword and declaration rules.
 
-**The requirements followed were read from a third-party template summary
-(SciSpace), not from the journal.** Verify them against the journal's own guide
-for authors before relying on them.
+`paper/build_manuscript.py` enforces the abstract, Scientific Contribution,
+keyword and declaration rules at build time, so if any of the unverified
+limits turns out to differ, changing the constant at the top of that script
+re-checks the whole manuscript.
 
 ---
 

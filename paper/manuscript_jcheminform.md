@@ -4,10 +4,14 @@
 Formatted to the *Journal of Cheminformatics* research-article requirements.
 Assembled into a single manuscript by `paper/build_manuscript.py`.
 
-**Verify before submitting.** The requirements this follows were read from a
-third-party template summary (SciSpace, page authored 17 August 2026), not from
-the journal. Check each against the journal's own guide for authors at
-`https://jcheminf.biomedcentral.com` before you rely on it.
+**Verification status, checked 2026-11-23** against the journal's own
+submission guidelines at `https://link.springer.com/journal/13321/submission-guidelines`.
+The journal has migrated from BioMed Central to Springer Nature Link; the old
+`jcheminf.biomedcentral.com` guideline URLs now redirect to the journal home.
+
+Some requirements are confirmed and some are not — the table at the end of this
+file says which. **Two items the abstract above depends on could not be
+confirmed from the journal's own site** (see "Not verified" below).
 
 ---
 
@@ -128,21 +132,51 @@ described.]
 
 ---
 
-## Journal requirements this follows
+## Journal requirements
+
+### Confirmed from the journal's submission guidelines (2026-11-23)
 
 | Element | Requirement |
 |---|---|
-| Abstract | Unstructured, max 350 words, no references, minimal abbreviations |
-| Scientific Contribution | Required section, max 3 sentences |
-| Keywords | 3 to 10 |
-| Structure | Introduction, Results, Discussion (may be combined with Results), Conclusions, Methods (may follow Introduction) |
-| References | Springer Basic style, numbered in order of appearance, DOIs where available |
-| Declarations | Ethics, competing interests, funding, data availability |
-| Peer review | Single-anonymous |
-| Submission portal | submission.nature.com/new-submission/13321/3 |
+| Access model | Fully open access. **APC £1,690 / $2,390 / €1,990**, plus VAT or local tax, set at the date of acceptance |
+| APC relief | Springer Nature institutional agreements, discounts and waivers exist — **check whether Temple has an agreement before submitting** |
+| Scope | "all aspects of cheminformatics… QSAR, and data mining techniques" — this study fits |
+| Line spacing | Double |
+| Numbering | Line and page numbering required |
+| Units | SI |
+| Page breaks | Do not use |
+| File formats | DOC, DOCX, RTF, or TeX/LaTeX. Editable source required; PDF alone is rejected |
+| LaTeX | Springer Nature LaTeX template encouraged; compiled with pdfLaTeX, TeXLive 2021 |
+| Data availability | Required section. Datasets must be referenced with an accession number or DOI. For software: project name, home page, archived version DOI, licence |
+| Citable sources | Only published or in-press articles, and public preprints. No unpublished data or personal communications in the reference list |
+| Journal abbreviations | Index Medicus / MEDLINE |
+| Footnotes | Permitted; no other note style |
+| Submission portal | `submission.nature.com/new-submission/13321/3` |
 
-Graphical abstract is optional (920 x 300 px, max 150 KB). There is no stated
-overall word limit for research articles.
+### Not verified — confirm before submitting
+
+The journal's **article-type page**, which carries the per-article-type rules,
+is not reachable from the migrated submission-guidelines page, and the legacy
+BioMed Central URL for it redirects to the journal home. The following four
+items therefore come from a third-party summary (SciSpace, page authored
+17 August 2026) and **have not been confirmed against the journal**:
+
+| Element | Unconfirmed claim | Why it matters |
+|---|---|---|
+| Abstract | Unstructured, max 350 words | The abstract above is 299 words, so it passes if the limit is 350 — but the limit is unconfirmed |
+| Scientific Contribution | Required section, max 3 sentences | If this is not a current requirement, the section should be removed; if it is, it is mandatory |
+| Keywords | 3 to 10 | Eight are supplied |
+| References | Springer Basic style, numbered in order of appearance | Affects every citation |
+
+Quickest ways to settle these: open two or three recent research articles in
+the journal and read their front matter, or ask the editorial office. The
+"Scientific Contribution" section is distinctive enough that a glance at any
+recent paper will confirm or refute it immediately.
+
+### Also unconfirmed
+
+Graphical abstract specification (SciSpace: optional, 920 x 300 px, max 150 KB)
+and the absence of an overall word limit for research articles.
 
 ---
 
