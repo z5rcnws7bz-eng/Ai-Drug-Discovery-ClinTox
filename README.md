@@ -4,6 +4,8 @@ A locked-protocol benchmark of clinical toxicity prediction on ClinTox.
 
 Jace E. Roman, Temple University — jace.roman@temple.edu
 
+**Manuscript:** [Reliability of Molecular Toxicity Prediction on ClinTox Across Curation, Chemical Splits, and Training Repeats](paper/ClinTox_Reliability_Manuscript.pdf) (PDF) · Research page: [qevora.dev/drug-discovery](https://qevora.dev/drug-discovery/)
+
 ---
 
 ## The question

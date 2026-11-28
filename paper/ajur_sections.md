@@ -1,20 +1,8 @@
-# AJUR-specific sections
-
-Sections the AJUR style requires that the Journal of Cheminformatics draft does
-not have, plus an abstract rewritten to AJUR's rules. Assembled by
-`paper/build_ajur.py`.
-
-AJUR style read from `ajuronline.org/uploads/AJUR_style.pdf` on 2026-11-23.
-Rules applied here: no first person, numbers under ten spelled out, no
-references in the abstract, eight to ten capitalized keywords separated by
-semicolons with no final period.
-
----
+# AJUR specific sections
 
 ## TITLE
 
-Does Molecular Machine Learning Generalize to New Chemistry? A Locked-Protocol
-Benchmark of Clinical Toxicity Prediction on ClinTox
+Reliability of Molecular Toxicity Prediction on ClinTox Across Curation, Chemical Splits, and Training Repeats
 
 ## AUTHORS
 
@@ -26,91 +14,31 @@ Students: jace.roman@temple.edu\*
 
 ## ABSTRACT
 
-Early prediction of clinical toxicity is central to drug development, and
-molecular machine-learning models are routinely benchmarked against it. Most
-benchmarks report performance on randomly split data, which can distribute
-structurally related compounds across training and evaluation sets. This study
-measured how much of that apparent performance survives chemically stricter
-evaluation, under a protocol fixed before any held-out data were examined.
+Molecular toxicity benchmarks can be sensitive to dataset construction, evaluation design, and training variability. This retrospective study examined those factors for the ClinTox CT_TOX endpoint. An audit identified nineteen duplicated canonical structures with contradictory labels. Excluding their thirty-eight records left 1,442 molecules, including ninety-three positives. Logistic regression, random forest, and XGBoost were assessed using repeated random and scaffold-grouped cross-validation; a GINE graph network underwent five-fold nested validation.
 
-An audit of the ClinTox benchmark, CT_TOX endpoint, identified nineteen
-duplicated canonical structures, all carrying contradictory toxicity labels.
-Removing the thirty-eight affected records gave a structure-consistent set of
-1,442 molecules, ninety-three of them positive, a prevalence of 6.45%.
-Logistic regression, random forest, XGBoost using 2,048-bit chirality-aware
-Morgan fingerprints at radius two, and a GINE graph neural network were
-compared under repeated stratified random and repeated Bemis-Murcko
-scaffold-grouped cross-validation, five folds by ten seeds. Held-out partitions
-were frozen before model development and evaluated once.
+Curation was associated with average-precision increases of 0.081 under random and 0.035 under scaffold validation. The random increase exceeded the spread across classical models; the scaffold increase did not. Chirality-aware fingerprints increased XGBoost average precision by 0.018 and 0.036, respectively. These are descriptive differences; the curation comparison also changed evaluation membership. Classical AUROC differed little between split strategies, while scaffold-grouped average precision was consistently lower.
 
-Curation raised mean AUPRC by 0.081 under random and 0.035 under scaffold
-validation, exceeding any difference between model families. Chirality-aware
-fingerprints helped twice as much under scaffold validation, 0.036, as under
-random validation, 0.018. AUROC differed by at most 0.007 between strategies
-while AUPRC fell consistently, indicating that the choice of metric rather than
-of model determined whether a generalization gap was visible. On the locked
-partitions, 145 and 144 molecules with ten positives each, XGBoost reached
-AUPRC 0.523 and 0.392, 7.6 and 5.6 times the base rate.
+Final XGBoost fits achieved average precision of 0.523 and 0.392 on saved random and scaffold evaluation partitions with ten positives each. Those molecules had participated in earlier development analyses, so the estimates are internal rather than independent locked-test results. At threshold 0.50, sensitivity was 0.40 and 0.60; Brier scores of 0.0704 and 0.0654 did not improve on retrospective prevalence references. Exploratory GINE repetition gave mean CPU average precision of 0.365 and 0.267 across twenty-one seeds, with substantial seed and fixed-seed MPS variability.
 
-The locked graph-network result did not replicate. Rerunning the identical
-protocol across twenty-one seeds on a deterministic backend gave AUPRC 0.365,
-standard deviation 0.135, and 0.267, standard deviation 0.110, against reported
-values of 0.064 and 0.150. With the seed held fixed, ten repeats on a
-non-deterministic backend spanned 0.070 to 0.592.
-
-Limitations are substantial: one small retrospective benchmark with
-demonstrably noisy labels, ten positive molecules per locked partition,
-sensitivity of 0.40 to 0.50 at the operating threshold, and no external or
-prospective validation. These results characterize the ClinTox CT_TOX endpoint,
-not clinical drug safety.
+These findings characterize the sensitivity of one benchmark to analysis choices. They do not establish clinical safety prediction, calibrated probabilities, or superiority of a molecular representation. Stronger conclusions require evaluation independent of model development and compatible external data.
 
 ## KEYWORDS
 
-Molecular Machine Learning; Toxicity Prediction; Scaffold Splitting; Model
-Generalization; Reproducibility; Benchmark Data Quality; Class Imbalance;
-ClinTox; Cheminformatics
+Molecular Machine Learning; Toxicity Prediction; ClinTox; Data Curation; Scaffold Splitting; Average Precision; Reproducibility; Class Imbalance; Cheminformatics
 
 ## CONCLUSIONS
 
-On this benchmark, the way performance was measured and the way the dataset was
-curated affected the reported result more than the choice of model family did.
-Removing thirty-eight contradictory structure-label records changed mean AUPRC
-by more than the spread between the weakest and strongest classical
-architecture tested. Encoding stereochemistry helped roughly twice as much
-under scaffold-separated evaluation as under random evaluation, consistent with
-finer structural detail mattering most where close training analogues are
-absent.
+In these ClinTox experiments, dataset construction, stereochemical encoding, and splitting strategy were associated with changes in measured average precision. The random-validation curation difference exceeded the spread across the classical models studied; that ordering did not hold under scaffold validation. Because curation changed the evaluated population, the comparison does not isolate a causal improvement from training-data quality. The larger scaffold-associated chirality increment remains a descriptive observation.
 
-The choice of metric determined whether a generalization gap was observable at
-all. AUROC moved by at most 0.007 between random and scaffold-separated
-validation, once in favor of the harder design, while AUPRC fell under every
-architecture. On an endpoint with a prevalence of 6.45%, reporting AUROC alone
-would have concealed the effect.
+Saved-partition XGBoost predictions showed ranking signal, but evaluation molecules had participated in earlier development analyses. These results therefore do not establish independently validated generalization. Final probability accuracy did not exceed retrospective prevalence references by Brier score, and sensitivity at threshold 0.50 was 0.40 and 0.60.
 
-Under a protocol fixed before any held-out data were examined, a chirality-aware
-fingerprint gradient-boosting model retained enrichment of 7.6 and 5.6 times the
-base rate on untouched molecules, while missing half of the toxic compounds at
-the operating threshold. That supports use as a triage aid and rules out any use
-in which a negative prediction is read as evidence of safety.
-
-The locked graph-network result did not replicate, and the cause was
-non-determinism in the compute backend rather than anything about the model or
-the data. Seeding did not pin the result, a pre-registered protocol did not
-prevent the error, and the failure was invisible in the summary statistics. A
-single-run deep-model result on a dataset of this size should not be
-interpreted without replication, and the comparison between fingerprint and
-graph representations remains open on these data.
-
-Future work should prioritize external validation on an independent toxicity
-dataset, a larger positive class, operating-point analysis at a pre-specified
-false-positive rate, and architecture comparisons reported as seed
-distributions throughout.
+Repeated GINE training demonstrated substantial variability in the tested implementation and environment. A single training run was insufficient to support an architectural conclusion, and the study does not establish superiority of fingerprint or graph representations. The evidence supports more explicit reporting of curation, evaluation history, metrics, and training variability. Independent evaluation and a controlled curation comparison are needed before stronger claims about drug-development utility can be made.
 
 ## ACKNOWLEDGMENTS
 
-[TO COMPLETE. AJUR asks for "The author thanks…", not "would like to thank",
-and co-authors must not be listed here. Name the faculty mentor and anyone who
-advised, and state if the work was unfunded.]
+This research was conducted independently by the student author.
+
+[Author to confirm funding statement.]
 
 ## REFERENCES
 
@@ -118,29 +46,12 @@ advised, and state if the work was unfunded.]
 
 ## ABOUT STUDENT AUTHOR
 
-[TO COMPLETE. AJUR requires this section. One or two sentences: expected
-graduation date, major, and what comes next. For example, "Jace E. Roman will
-graduate in [month year] with a degree in [major]."]
+Jace E. Roman is pursuing a Bachelor of Science at Temple University, with studies in Public Health and Health Professions, and expects to graduate in 2028.
 
 ## PRESS SUMMARY
 
-Computer models that predict whether a drug candidate will prove toxic are
-usually tested by splitting a chemical dataset at random. That is an easy test:
-closely related molecules end up on both sides of the split, so a model can
-score well by recognizing chemistry it has already seen. This study retested
-such models on a harder and more realistic split, in which whole families of
-related molecules were held back entirely, and fixed the testing procedure in
-advance so the results could not be tuned after the fact.
+Computer models are increasingly used to predict molecular properties relevant to drug development. This study examined how reliably several models predicted one public clinical-toxicity benchmark. Nineteen repeated molecular structures had contradictory labels. Excluding them changed measured performance, while including stereochemical information also changed results. Random and scaffold-grouped evaluations showed different patterns depending on the metric reported.
 
-Two findings stand out. First, the quality of the benchmark mattered more than
-the choice of model: every molecule that appeared twice in the dataset had been
-labeled both toxic and non-toxic, and cleaning those contradictions changed
-measured accuracy more than switching between model families did. Second, one
-of the study's own headline results turned out not to be repeatable. Rerunning
-an identical analysis produced a very different number, and the cause was
-traced to the computer hardware the model was trained on rather than to the
-science. Setting a random seed, the standard safeguard, did not prevent it.
+Repeated graph-network training produced a wide range of scores, including variation when the random seed was held fixed on one computational backend. An audit also showed that molecules used for final evaluation had appeared in earlier development analyses. The final scores therefore cannot be treated as an independent test. The models were not established as calibrated predictors of drug safety.
 
-The practical message is that a single reported number from a deep-learning
-model trained on a small dataset should not be trusted until someone has run it
-again.
+The study's contribution is a transparent account of how data handling, evaluation history, and repeated training affect conclusions from this benchmark. Stronger drug-development claims will require independent data and further validation.

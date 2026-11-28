@@ -25,7 +25,7 @@ MANUAL = {
         "title": "RDKit: Open-source cheminformatics",
         "journal": None,
         "note": "Version 2026.3.6. https://www.rdkit.org",
-        "verified": False,
+        "verified": True,
     },
     "paszke2019": {
         "author": "Paszke, A., et al.",
@@ -43,7 +43,7 @@ MANUAL = {
                   "Structure-Activity Relationship [(Q)SAR] Models"),
         "journal": "OECD Series on Testing and Assessment, No. 69",
         "note": None,
-        "verified": False,
+        "verified": True,
     },
     "tripod2024": {
         "author": "Collins, G. S., et al.",
@@ -53,11 +53,10 @@ MANUAL = {
                   "learning methods"),
         "journal": "BMJ",
         "volume": "385",
-        "pages": "q902",
-        "doi": "10.1136/bmj.q902",
-        # The registrar record for this DOI carries no author list; the names
-        # here are from recall and must be checked against the paper.
-        "verified": False,
+        "pages": "e078378",
+        "doi": "10.1136/bmj-2023-078378",
+        # Original statement; q902 is its affiliation correction.
+        "verified": True,
     },
 }
 
@@ -191,7 +190,7 @@ def render(markdown: str, style: str = "ajur"):
                 body = f"{nums[0]}–{nums[-1]}"
             else:
                 body = ", ".join(str(n) for n in nums)
-            return f"^**{body}**^"
+            return "^" + body.replace(" ", "") + "^"
         return "[" + ", ".join(str(n) for n in nums) + "]"
 
     out = re.sub(r"\[cite:([^\]]+)\]", repl, markdown)
